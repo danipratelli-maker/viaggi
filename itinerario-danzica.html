@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Itinerario Danzica & Sopot · 5–8 agosto</title>
+  <style>
+    :root {
+      --bg: #fdf7ee;
+      --bg-soft: #f7f0e5;
+      --accent: #00b59c;
+      --accent-soft: rgba(0, 181, 156, 0.16);
+      --text: #243046;
+      --muted: #6f7890;
+      --border: #d9cfc2;
+      --card: #ffffff;
+      --shadow: 0 14px 36px rgba(34, 40, 60, 0.12);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      background:
+        radial-gradient(circle at 0 0, #ffe7c9 0, #fdf7ee 42%, #f3ecdf 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+    }
+
+    .hero {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 16px 18px 14px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, #fff9f0, #f3ece1);
+      border: 1px solid rgba(205, 189, 164, 0.9);
+      box-shadow: 0 18px 40px rgba(189, 170, 139, 0.32);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -60px -80px auto auto;
+      background:
+        radial-gradient(circle at 0 0, rgba(0, 181, 156, 0.2) 0, transparent 50%),
+        radial-gradient(circle at 60% 10%, rgba(245, 158, 11, 0.26) 0, transparent 45%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 26px;
+      margin: 0 0 6px;
+      letter-spacing: 0.01em;
+      color: #1c1c1c;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .chip-accent {
+      border-color: rgba(0, 181, 156, 0.6);
+      background: rgba(0, 181, 156, 0.08);
+      color: #156365;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 181, 156, 0.2);
+    }
+
+    .hero-right {
+      justify-self: end;
+      text-align: right;
+    }
+
+    @media (max-width: 820px) {
+      .hero-right {
+        justify-self: start;
+        text-align: left;
+      }
+    }
+
+    .hero-tagline {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-days {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .hero-day {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    @media (max-width: 820px) {
+      .hero-day {
+        justify-content: flex-start;
+      }
+    }
+
+    .hero-day strong {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #1c1c1c;
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+      padding: 14px 16px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(210, 196, 176, 0.9);
+      background:
+        linear-gradient(145deg, #fffdf8, #f6eee3);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      background:
+        radial-gradient(circle at 0 0, rgba(0, 181, 156, 0.12) 0, transparent 52%),
+        radial-gradient(circle at 100% 20%, rgba(245, 158, 11, 0.14) 0, transparent 60%);
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: 0.01em;
+      color: #1c1c1c;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.5;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 181, 156, 0.2);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .day-nav {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #fffdf9, #f6eee4);
+      padding: 12px 10px 10px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+      align-self: start;
+    }
+
+    .day-nav-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+
+    .day-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .day-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .day-btn span.label {
+      font-weight: 600;
+      color: #35405a;
+    }
+
+    .day-btn span.meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .day-btn .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .day-btn.active {
+      border-color: rgba(0, 181, 156, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(0, 181, 156, 0.18) 0, #fffaf3 55%);
+      color: var(--text);
+    }
+
+    .day-btn.active .dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(0, 181, 156, 0.18);
+    }
+
+    .legend {
+      margin-top: 10px;
+      padding: 8px 10px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px dashed rgba(0, 0, 0, 0.06);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .legend strong {
+      color: #35405a;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-panel {
+      display: none;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #fffdf8;
+      box-shadow: var(--shadow);
+      padding: 14px 14px 12px;
+    }
+
+    .day-panel.active {
+      display: block;
+    }
+
+    .day-date {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .day-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 18px;
+      margin: 0 0 8px;
+      color: #1c1c1c;
+    }
+
+    .block {
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      background: var(--card);
+      padding: 10px 11px 9px;
+      margin-bottom: 9px;
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .block-time {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--muted);
+    }
+
+    .block-title {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #1c1c1c;
+    }
+
+    .block-body {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: #fffaf3;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      margin-top: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 181, 156, 0.4);
+      background: rgba(0, 181, 156, 0.05);
+      color: var(--accent);
+    }
+
+    .maps-link span.icon {
+      width: 13px;
+      height: 13px;
+      border-radius: 4px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #00b59c 45%, #047857 100%);
+    }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill-small {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: #fffaf3;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-title">Danzica & Sopot · 5–8 agosto</h1>
+          <p class="hero-subtitle">
+            Un long weekend tra città anseatica, mare del Baltico e techno industriale nei cantieri di Danzica.
+            Ritmo rilassato, tappe selezionate e quartieri alternativi, con base sull'isola di Chmielna.
+          </p>
+          <div class="hero-chips">
+            <div class="chip chip-accent">Mood: relaxed · city + mare + concerto</div>
+            <div class="chip">Stile: WeRoad / SiVola vibes</div>
+            <div class="chip">Compagnia: tu + fidanzata</div>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-pill">
+              <div class="hero-dot"></div>
+              <span>Airbnb · Chmielna 112, Gdańsk</span>
+            </div>
+            <div class="hero-pill">Arrivo 5/8 · 16:15 · treno da Varsavia</div>
+            <div class="hero-pill">Partenza 8/8 · 19:45 · Gdańsk Airport</div>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-tagline">Struttura viaggio</div>
+          <div class="hero-days">
+            <div class="hero-day"><strong>G1 ·</strong> Old Town, Mandu & Dolne Miasto</div>
+            <div class="hero-day"><strong>G2 ·</strong> Walking tour, cantieri & indie</div>
+            <div class="hero-day"><strong>G3 ·</strong> Mattina soft + Anyma alla Stocznia</div>
+            <div class="hero-day"><strong>G4 ·</strong> Sopot (meteo) oppure Wrzeszcz</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <header>
+      <div class="header-content">
+        <div class="badge-row">
+          <div class="badge">Danzica · Sopot · 5–8 agosto</div>
+          <div class="badge">Itinerario modulabile, pronto da usare sul telefono</div>
+        </div>
+        <h1>Itinerario dettagliato · giorno per giorno</h1>
+        <div class="subtitle">
+          Clicca sui giorni a sinistra per saltare direttamente al programma. Ogni blocco ha link Google Maps pronti
+          per essere aperti in app o browser.
+        </div>
+        <div class="header-meta">
+          <div class="pill">
+            <div class="pill-dot"></div>
+            <span>Base: Wyspa Spichrzów (isola dei granai)</span>
+          </div>
+          <div class="pill">Durata: 3 notti / 4 giorni</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="day-nav">
+        <div class="day-nav-title">Giorni</div>
+        <div class="day-buttons">
+          <button class="day-btn active" data-day="day1">
+            <div>
+              <span class="label">Giorno 1</span>
+              <span class="meta">Mer 5 · Arrivo & Old Town</span>
+            </div>
+            <div class="dot"></div>
+          </button>
+          <button class="day-btn" data-day="day2">
+            <div>
+              <span class="label">Giorno 2</span>
+              <span class="meta">Gio 6 · Tour, cantieri & indie</span>
+            </div>
+            <div class="dot"></div>
+          </button>
+          <button class="day-btn" data-day="day3">
+            <div>
+              <span class="label">Giorno 3</span>
+              <span class="meta">Ven 7 · Soft day & Anyma</span>
+            </div>
+            <div class="dot"></div>
+          </button>
+          <button class="day-btn" data-day="day4">
+            <div>
+              <span class="label">Giorno 4</span>
+              <span class="meta">Sab 8 · Sopot o Wrzeszcz</span>
+            </div>
+            <div class="dot"></div>
+          </button>
+        </div>
+        <div class="legend">
+          <strong>Tip:</strong> tocca un giorno per saltare direttamente al programma. I link
+          <strong>Google Maps</strong> aprono gli spot principali (Airbnb, Mandu, cantieri, quartieri alternativi,
+          Sopot, aeroporto).
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- Giorno 1 -->
+        <section class="day-panel active" id="day1">
+          <div class="day-date">Mercoledì 5 agosto</div>
+          <h2 class="day-title">Arrivo, Old Town & primo tuffo a Danzica</h2>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">16:15 – 18:00</div>
+              <div class="block-title">Arrivo in treno & check-in sull'isola</div>
+            </div>
+            <div class="block-body">
+              Arrivo a <strong>Gdańsk Główny</strong>, la stazione principale. Da qui raggiungete l'Airbnb su Chmielna 112
+              a piedi in 15–20 minuti passando dalla Porta Alta e dal centro storico, oppure con un breve tragitto in
+              tram/bus fino alle fermate su Chmielna.
+              <div class="flex-row">
+                <div class="pill-small">Percorso bello: stazione → Porta Alta → Długa → ponte per Chmielna</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gda%C5%84sk+G%C5%82%C3%B3wny">
+                <span class="icon"></span>
+                <span>Apri Gdańsk Główny su Maps</span>
+              </a>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Chmielna+112+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Apri Airbnb · Chmielna 112</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">18:00 – 20:30</div>
+              <div class="block-title">Passeggiata di orientamento & cena di benvenuto</div>
+            </div>
+            <div class="block-body">
+              Dall'isola di Chmielna attraversate il ponte verso il <strong>lungo Motława</strong> con vista sulla gru
+              medievale (Żuraw), poi percorrete la Strada Reale (Długa / Długi Targ) tra Municipio e Fontana di
+              Nettuno.
+              <br/><br/>
+              Cena consigliata da <strong>Pierogarnia Mandu</strong> vicino alla stazione per un primo assaggio serio di
+              pierogi e cucina polacca.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Old Town</div>
+                <div class="tag">Foto spot</div>
+                <div class="tag">Pierogi night</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pierogarnia+Mandu+El%C5%BCbieta%C5%84ska+4%2F8+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Mandu · Elżbietańska 4/8</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Dopo cena</div>
+              <div class="block-title">Dolne Miasto (opzionale) & rientro slow</div>
+            </div>
+            <div class="block-body">
+              Se avete ancora energie e il meteo regge, potete iniziare a uscire dalla cartolina del centro sconfinando
+              verso <strong>Dolne Miasto</strong>: quartiere residenziale a est della Motława, in riqualificazione, con
+              edifici in ristrutturazione e atmosfera molto più quotidiana.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Quartiere locale</div>
+                <div class="tag">Fuori dal giro turistico</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Dolne+Miasto+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Apri Dolne Miasto</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Giorno 2 -->
+        <section class="day-panel" id="day2">
+          <div class="day-date">Giovedì 6 agosto</div>
+          <h2 class="day-title">Walking tour, musei, cantieri & quartieri alternativi</h2>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">10:00 – 12:30</div>
+              <div class="block-title">Free walking tour Walkative</div>
+            </div>
+            <div class="block-body">
+              Partenza a piedi da Chmielna verso il punto d'incontro Walkative (tipicamente Fontana di Nettuno / Długi
+              Targ). 2,5 ore di storia della città, Strada Reale, porto fluviale e principali chiese gotiche.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Storia & orientamento</div>
+                <div class="tag">Centro storico</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fontanna+Neptuna+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Punto tour · Fontana di Nettuno</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">12:30 – 14:00</div>
+              <div class="block-title">Pranzo tipico seduti</div>
+            </div>
+            <div class="block-body">
+              Pranzo rilassato: potete tornare da <strong>Mandu</strong> per un'altra dose di pierogi o provare un bar
+              mleczny per cucina casalinga polacca. Eviterei street food in piedi: meglio seduti e tranquilli.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Cucina locale</div>
+                <div class="tag">No standing food</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Pomeriggio</div>
+              <div class="block-title">Musei oppure camminata verso i cantieri</div>
+            </div>
+            <div class="block-body">
+              In base al meteo:
+              <ul>
+                <li><strong>Se piove / cielo coperto</strong> → Museo della II Guerra Mondiale o Centro Europeo di
+                  Solidarność (ECS).</li>
+                <li><strong>Se il meteo regge</strong> → camminata da Chmielna verso i cantieri.</li>
+              </ul>
+              Per entrare nel mood industriale:
+              <ul>
+                <li>Imposta su Maps <strong>100cznia, ks. Jerzego Popiełuszki 5</strong>: ex area industriale con
+                  container, street food e bar, perfetta per una birra e per ambientarsi nella Stocznia.</li>
+                <li>Da lì prosegui a piedi verso <strong>Ulica Elektryków</strong>, strada interna al cuore dei cantieri
+                  trasformata in hub di locali e venue, utilissima anche per orientarti prima del concerto di Anyma.</li>
+              </ul>
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Area Stocznia</div>
+                <div class="tag">Vibe industriale</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=100cznia+ks.+Jerzego+Popie%C5%82uszki+5+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>100cznia · Jerzego Popiełuszki 5</span>
+              </a>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ulica+Elektryk%C3%B3w+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Ulica Elektryków</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Sera (19:30+)</div>
+              <div class="block-title">Cena indiana & opzionale Wrzeszcz</div>
+            </div>
+            <div class="block-body">
+              Cena da <strong>Mama Indii – Chmielna 72/5</strong>, a pochi minuti dall'Airbnb: perfetta per una serata
+              comfort dopo il walking tour e la passeggiata verso i cantieri.
+              <br/><br/>
+              Se dopo cena avete ancora voglia di esplorare:
+              <ul>
+                <li>SKM fino a <strong>Gdańsk Wrzeszcz</strong> e passeggiata lungo <strong>Ulica Wajdeloty</strong>,
+                  via storica con case eclettiche, bar indipendenti, ristorantini e caffè — uno dei poli alternativi
+                  della città.</li>
+              </ul>
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Indian dinner</div>
+                <div class="tag">Quartiere hipster</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Mama+Indii+Chmielna+72%2F5+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Mama Indii · Chmielna 72/5</span>
+              </a>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ulica+Wajdeloty+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Ulica Wajdeloty · Wrzeszcz</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Giorno 3 -->
+        <section class="day-panel" id="day3">
+          <div class="day-date">Venerdì 7 agosto</div>
+          <h2 class="day-title">Mattina soft & concerto Anyma alla Stocznia Cesarska</h2>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Mattina</div>
+              <div class="block-title">Slow start & centro a misura di concerto</div>
+            </div>
+            <div class="block-body">
+              Mattina lenta: colazione con calma in zona Chmielna o nel centro storico, piccolo giro per rivedere le
+              zone che vi sono piaciute (vicoli laterali, Basilica di Santa Maria, ultimi scorci sul Motława) e pranzo
+              leggero verso le 12:30.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Recupero energie</div>
+                <div class="tag">Nessuna corsa</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">13:30 – 14:00</div>
+              <div class="block-title">Transfer verso Stocznia Cesarska</div>
+            </div>
+            <div class="block-body">
+              Dall'isola di Chmielna raggiungete la <strong>Stocznia Cesarska / Imperial Shipyard</strong> in taxi
+              (consigliato) o con combinazione tram/bus + breve camminata. Arrivo comodo verso le 13:30–14:00 per gestire
+              ingresso, controllo e ambientarvi nella venue.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Industrial vibes</div>
+                <div class="tag">Arrivo early</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Narz%C4%99dziowc%C3%B3w+33+Gda%C5%84sk">
+                <span class="icon"></span>
+                <span>Imperial Shipyard · Narzędziowców 33</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Pomeriggio & notte</div>
+              <div class="block-title">Anyma · ÆDEN all'Imperial Shipyard</div>
+            </div>
+            <div class="block-body">
+              Grande notte elettronica con <strong>Anyma</strong> all'Imperial Shipyard, nella cornice industriale della
+              Stocznia: capannoni, luci e strutture metalliche ricostruiscono un club a cielo aperto nella zona simbolo
+              dei cantieri di Danzica.
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Concerto</div>
+                <div class="tag">Electronic night</div>
+              </div>
+              <div class="flex-row">
+                <div class="pill-small">Rientro consigliato: taxi/ride-hailing fino a Chmielna</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Giorno 4 -->
+        <section class="day-panel" id="day4">
+          <div class="day-date">Sabato 8 agosto</div>
+          <h2 class="day-title">Sopot (meteo permettendo) oppure Wrzeszcz & rientro</h2>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Mattina</div>
+              <div class="block-title">Scelta meteo: Sopot oppure Wrzeszcz</div>
+            </div>
+            <div class="block-body">
+              <ul>
+                <li><strong>Se il meteo è buono</strong> → Sopot: SKM da Gdańsk Główny (11–20 minuti) verso il mare, con
+                  passeggiata in centro e sul molo.</li>
+                <li><strong>Se il meteo è brutto / siete stanchi</strong> → Wrzeszcz: SKM fino a Gdańsk Wrzeszcz e giro
+                  lungo Ulica Wajdeloty tra bar, caffè e ristoranti indipendenti.</li>
+              </ul>
+              <div class="tag-row">
+                <div class="tag"><span class="tag-dot"></span> Scelta flessibile</div>
+                <div class="tag">Città o mare</div>
+              </div>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sopot+Poland">
+                <span class="icon"></span>
+                <span>Apri Sopot su Maps</span>
+              </a>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gda%C5%84sk+Wrzeszcz+station">
+                <span class="icon"></span>
+                <span>Gdańsk Wrzeszcz · stazione SKM</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">Pranzo & primo pomeriggio</div>
+              <div class="block-title">Ultimo pranzo vista mare o in quartiere locale</div>
+            </div>
+            <div class="block-body">
+              Pranzo easy:
+              <ul>
+                <li>A Sopot: bar/ristoranti vicino alla spiaggia o nelle vie centrali.</li>
+                <li>A Wrzeszcz: locali di Wajdeloty per un ultimo assaggio di vita locale fuori dal centro turistico.</li>
+              </ul>
+              Rientro a Danzica nel primo pomeriggio per recuperare i bagagli e concedervi un ultimo caffè in centro o
+              un giro rapido sul Motława.
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="block-header">
+              <div class="block-time">17:00 – 19:45</div>
+              <div class="block-title">Transfer all'aeroporto & volo di rientro</div>
+            </div>
+            <div class="block-body">
+              Partenza da zona Chmielna verso le 17:00–17:15 con mezzi pubblici, oppure verso le 17:30–18:00 in taxi.
+              <ul>
+                <li><strong>Taxi/ride-hailing</strong> → 20 minuti circa, 60–70 PLN.</li>
+                <li><strong>Treno PKM</strong> → da Gdańsk Główny con cambio a Wrzeszcz (30–35 minuti).</li>
+                <li><strong>Bus 210</strong> → centro ↔ aeroporto in 40–45 minuti.</li>
+              </ul>
+              <a class="maps-link" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gda%C5%84sk+Lech+Wa%C5%82%C4%99sa+Airport">
+                <span class="icon"></span>
+                <span>Gdańsk Airport</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.day-btn');
+    const panels = document.querySelectorAll('.day-panel');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-day');
+        buttons.forEach((b) => b.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(id).classList.add('active');
+        const rect = document.getElementById(id).getBoundingClientRect();
+        if (window.innerWidth <= 880) {
+          window.scrollTo({ top: window.scrollY + rect.top - 10, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
